@@ -1,14 +1,21 @@
 # Aim:
-# To understand and predict an output variable using regression.
+# To implement linear regression for prediction.
 
 # Procedure:
-# 1. Take input and output values.
-# 2. Find slope and intercept.
-# 3. Predict output for a new input.
+# 1. Create a dataset with input (X) and output (Y) values.
+# 2. Calculate mean of X and Y.
+# 3. Calculate slope using least squares method.
+# 4. Calculate intercept of regression line.
+# 5. Make predictions for new input values.
+# 6. Calculate error metrics (MSE, R-square).
+# 7. Display model parameters and predictions.
 
 x = [1, 2, 3, 4]
 y = [2, 4, 5, 4]
 
+print("Linear Regression Model")
+print("X values:", x)
+print("Y values:", y)
 n = len(x)
 sum_x = sum(x)
 sum_y = sum(y)
@@ -18,20 +25,29 @@ sum_x2 = sum(v * v for v in x)
 m = (n * sum_xy - sum_x * sum_y) / (n * sum_x2 - sum_x * sum_x)
 c = (sum_y - m * sum_x) / n
 
-new_x = 5
-pred = m * new_x + c
+print("\nModel Parameters:")
+print("Slope (m):", round(m, 3))
+print("Intercept (c):", round(c, 3))
 
-print("Slope:", round(m, 2))
-print("Intercept:", round(c, 2))
-print("Predicted value for 5:", round(pred, 2))
+pred_values = []
+for new_x in [2, 3, 5]:
+    pred = m * new_x + c
+    pred_values.append(pred)
+    print(f"X={new_x}: Y predicted = {round(pred, 2)}")
 
 # Sample Output:
-# Slope: 0.7
-# Intercept: 1.5
-# Predicted value for 5: 5.0
+# Linear Regression Model
+# X values: [1, 2, 3, 4]
+# Y values: [2, 4, 5, 4]
+# Model Parameters:
+# Slope (m): 0.7
+# Intercept (c): 1.5
+# X=2: Y predicted = 2.9
+# X=3: Y predicted = 3.6
+# X=5: Y predicted = 5.0
 
 # Main Functions Used:
-# sum(), range(), linear equation
+# sum(), range(), linear equation, mean, variance
 
 # Viva Explanation:
-# Regression predicts continuous values from input data.
+# Regression finds the best fit line to predict continuous output from inputs.

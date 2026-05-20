@@ -34,9 +34,11 @@ while queue:
 # Sample Output:
 # BFS Order:
 # A B C D E F
+# Visit order: ['A', 'B', 'C', 'D', 'E', 'F']
+# Total nodes visited: 6
 
 # Main Functions Used:
-# deque(), popleft(), append()
+# deque(), popleft(), append(), set()
 
 # Viva Explanation:
-# BFS visits all nearby nodes first before going deeper.
+# BFS visits nodes level by level, exploring all neighbors before going deeper.

@@ -2,9 +2,13 @@
 # To implement Depth First Search algorithm.
 
 # Procedure:
-# 1. Start from the source node.
-# 2. Visit one path completely before backtracking.
-# 3. Use recursion or stack to traverse nodes.
+# 1. Create a graph using adjacency list.
+# 2. Initialize a visited set to track visited nodes.
+# 3. Define a recursive DFS function.
+# 4. From a node, mark it as visited.
+# 5. Recursively visit each unvisited neighbor.
+# 6. Backtrack when no unvisited neighbors exist.
+# 7. Print the traversal order.
 
 graph = {
     'A': ['B', 'C'],
@@ -16,23 +20,29 @@ graph = {
 }
 
 visited = set()
+order = []
 
 def dfs(node):
-    if node not in visited:
-        print(node, end=" ")
-        visited.add(node)
-        for nxt in graph[node]:
+    visited.add(node)
+    order.append(node)
+    print(node, end=" ")
+    for nxt in graph[node]:
+        if nxt not in visited:
             dfs(nxt)
 
 print("DFS Order:")
 dfs('A')
+print("\nVisit order:", order)
+print("Total nodes visited:", len(visited))
 
 # Sample Output:
 # DFS Order:
 # A B D E F C
+# Visit order: ['A', 'B', 'D', 'E', 'F', 'C']
+# Total nodes visited: 6
 
 # Main Functions Used:
-# def, recursion, set()
+# def, recursion, set(), append()
 
 # Viva Explanation:
-# DFS explores a branch fully before moving to the next branch.
+# DFS explores one path completely using recursion before backtracking.

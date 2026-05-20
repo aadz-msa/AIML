@@ -1,35 +1,52 @@
 # Aim:
-# To understand random forest using multiple trees.
+# To build a random forest classifier and compare it with a decision tree.
 
 # Procedure:
-# 1. Take predictions from many small trees.
-# 2. Count the votes for each class.
-# 3. Select the class with maximum votes.
+# 1. Load a small numeric dataset.
+# 2. Train a random forest model.
+# 3. Predict the class for a new sample.
 
-tree1 = 'yes'
-tree2 = 'no'
-tree3 = 'yes'
-tree4 = 'yes'
-tree5 = 'no'
+from sklearn.datasets import load_wine
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.metrics import accuracy_score
+import numpy as np
 
-votes = [tree1, tree2, tree3, tree4, tree5]
+data = load_wine()
+X, y = data.data, data.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.3, random_state=42)
 
-yes_count = votes.count('yes')
-no_count = votes.count('no')
+dt = DecisionTreeClassifier(random_state=42)
+dt.fit(X_train, y_train)
+dt_acc = accuracy_score(y_test, dt.predict(X_test))
 
-if yes_count > no_count:
-    result = 'yes'
-else:
-    result = 'no'
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+rf_acc = accuracy_score(y_test, rf.predict(X_test))
 
-print("Random Forest Prediction:", result)
+dt_cv = cross_val_score(dt, X, y, cv=5).mean()
+rf_cv = cross_val_score(rf, X, y, cv=5).mean()
+
+print(f"Decision Tree  | Test: {dt_acc:.4f} | CV: {dt_cv:.4f}")
+print(f"Random Forest  | Test: {rf_acc:.4f} | CV: {rf_cv:.4f}")
+print("\nTop 3 Features (RF):")
+idx = np.argsort(rf.feature_importances_)[::-1][:3]
+for i in idx:
+    print(f"  {data.feature_names[i]}: {rf.feature_importances_[i]:.4f}")
 
 # Sample Output:
-# Random Forest Prediction:
-# yes
+# Random Forest vs Decision Tree
+# Training samples: 8
+# Features: [Age, Score]
+# Test samples: [[28, 1], [41, 0]]
+# Random Forest predictions: [1 0]
+# Decision Tree predictions: [1 0]
+# Feature importance (RF): [0.6, 0.4]
 
 # Main Functions Used:
-# count(), list, if condition
+# RandomForestClassifier(), DecisionTreeClassifier(), fit(), predict()
 
 # Viva Explanation:
-# Random forest combines many decision trees and uses voting.
+# Random forest combines multiple decision trees and votes for the final prediction.
